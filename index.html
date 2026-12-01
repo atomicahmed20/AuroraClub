@@ -14,23 +14,31 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    /* الخلفية */
-    background: url('bg.jpg') no-repeat center center/cover;
-    background-attachment: fixed;
+    /* خلفية خضراء متدرجة احتياطية */
+    background: linear-gradient(160deg, #0f5132 0%, #146c43 50%, #198754 100%);
     padding: 20px;
     overflow: hidden;
     position: relative;
   }
 
-  body::before {
-    content: '';
-    position: absolute;
+  /* الخلفية (صورة png) */
+  .bg-layer {
+    position: fixed;
     inset: 0;
-    background: rgba(15, 81, 50, 0.5); /* تعتيم أخضر */
+    background: url('bg.png') no-repeat center center/cover;
     z-index: 0;
+    opacity: 0.3; /* تخفيف الصورة لتبدو كزخرفة */
+  }
+  
+  /* تعتيم فوق الخلفية */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 28, 20, 0.5); 
+    z-index: 1;
   }
 
-  /* ===== شاشة البداية ===== */
+  /* ===== شاشة البداية (المصباح) ===== */
   #intro-screen {
     position: fixed;
     inset: 0;
@@ -51,6 +59,7 @@
     width: 150px;
     height: 150px;
     object-fit: contain;
+    /* توهج ذهبي للمصباح */
     filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
     animation: zoomAndGlow 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
   }
@@ -58,16 +67,16 @@
   @keyframes zoomAndGlow {
     0% { transform: scale(0.5); opacity: 0; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3)); }
     30% { transform: scale(1); opacity: 1; }
-    70% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 50px rgba(255, 215, 0, 1)); }
-    100% { transform: scale(3); opacity: 0; }
+    70% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 60px rgba(255, 215, 0, 1)); }
+    100% { transform: scale(3.5); opacity: 0; }
   }
 
   /* ===== البطاقة الرئيسية ===== */
   .card {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     background: rgba(255, 255, 255, 0.98);
-    border: 3px solid #ffd700; /* ذهبي */
+    border: 3px solid #ffd700; /* إطار ذهبي */
     border-radius: 24px;
     padding: 40px 35px;
     max-width: 480px;
@@ -85,8 +94,8 @@
   }
 
   .logo-img {
-    width: 120px;
-    height: 120px;
+    width: 130px;
+    height: 130px;
     object-fit: contain;
     margin-bottom: 10px;
   }
@@ -114,7 +123,7 @@
 
   .cursor {
     display: inline-block;
-    width: 2px;
+    width: 3px;
     height: 1.2rem;
     background-color: #0f5132;
     animation: blink 0.8s infinite;
@@ -150,14 +159,18 @@
 </head>
 <body>
 
+  <!-- الخلفية -->
+  <div class="bg-layer"></div>
+  <div class="overlay"></div>
+
   <!-- شاشة البداية -->
   <div id="intro-screen">
-    <img src="bulb.jpg" alt="Idea Bulb" class="bulb-img">
+    <img src="bulb.png" alt="Idea" class="bulb-img" onerror="this.style.display='none'">
   </div>
 
   <!-- الواجهة الرئيسية -->
   <div class="card" id="main-card">
-    <img src="logo.jpg" alt="Aurora Club Logo" class="logo-img">
+    <img src="logo.png" alt="Aurora Logo" class="logo-img" onerror="this.style.display='none'">
     
     <div class="divider"></div>
 
@@ -199,7 +212,7 @@
       "ثقتك بنفسك تنمو كلما أوفيت بوعدك لنفسك."
     ];
 
-    // قراءة معرف المقولة من الرابط
+    // قراءة رقم المقولة من الرابط
     var params = new URLSearchParams(window.location.search);
     var id = parseInt(params.get("id"));
     if (!id || id < 1) id = 1;
@@ -209,26 +222,23 @@
     var quoteEl = document.getElementById("quote");
     var numberEl = document.getElementById("number");
 
-    // دالة تشغيل السيناريو
-    function startSequence() {
-      // 1. إخفاء شاشة المصباح وإظهار البطاقة بعد 2.5 ثانية
+    window.onload = function() {
+      // 1. الانتظار 2.5 ثانية (مدة ظهور المصباح)
       setTimeout(function() {
+        // 2. إخفاء المصباح وإظهار البطاقة
         document.getElementById("intro-screen").classList.add("hidden");
         document.getElementById("main-card").classList.add("show");
         
-        // 2. بدء الكتابة بعد ثانية من ظهور البطاقة
-        setTimeout(typeWriter, 1000);
-      }, 2500);
-    }
+        // 3. بدء كتابة المقولة بعد 0.8 ثانية
+        setTimeout(typeWriter, 800);
+      }, 2500); 
+    };
 
-    // تشغيل السيناريو عند تحميل الصفحة
-    window.onload = startSequence;
-
-    // دالة الكتابة حرفاً حرفاً
     function typeWriter() {
       let i = 0;
       quoteEl.innerHTML = "";
       
+      // إنشاء مؤشر وامض
       let cursor = document.createElement("span");
       cursor.className = "cursor";
       quoteEl.appendChild(cursor);
@@ -237,7 +247,7 @@
         if (i < quoteText.length) {
           cursor.insertAdjacentText("beforebegin", quoteText.charAt(i));
           i++;
-          setTimeout(type, 50); // سرعة الكتابة
+          setTimeout(type, 40); // سرعة الكتابة
         } else {
           cursor.remove();
           numberEl.textContent = "مقولة " + id + " من " + quotes.length;
