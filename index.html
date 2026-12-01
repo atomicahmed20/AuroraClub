@@ -20,7 +20,6 @@
     position: relative;
   }
 
-  /* ===== الخلفية ===== */
   .bg-layer {
     position: fixed;
     inset: 0;
@@ -36,7 +35,6 @@
     z-index: 1;
   }
 
-  /* ===== شاشة البداية (المصباح) ===== */
   #intro-screen {
     position: fixed;
     inset: 0;
@@ -57,38 +55,18 @@
     width: 160px;
     height: 160px;
     object-fit: contain;
-    
-    /* إخفاء الخلفية البيضاء إذا كانت الصورة تحتوي عليها */
     mix-blend-mode: screen; 
-    
-    /* تشغيل حركة النبض والتمايل */
     animation: pulseAndSway 2s ease-in-out infinite;
   }
 
   @keyframes pulseAndSway {
-    0% {
-      transform: scale(1) rotate(0deg);
-      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
-    }
-    25% {
-      transform: scale(1.08) rotate(3deg);
-      filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9));
-    }
-    50% {
-      transform: scale(1) rotate(0deg);
-      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
-    }
-    75% {
-      transform: scale(1.08) rotate(-3deg);
-      filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9));
-    }
-    100% {
-      transform: scale(1) rotate(0deg);
-      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
-    }
+    0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5)); }
+    25% { transform: scale(1.08) rotate(3deg); filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9)); }
+    50% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5)); }
+    75% { transform: scale(1.08) rotate(-3deg); filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.9)); }
+    100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5)); }
   }
 
-  /* ===== البطاقة الرئيسية ===== */
   .card {
     position: relative;
     z-index: 2;
@@ -115,7 +93,7 @@
     height: 130px;
     object-fit: contain;
     margin-bottom: 10px;
-    /* إخفاء الخلفية البيضاء للشعار إذا لزم الأمر */
+    /* إزالة الخلفية البيضاء للشعار */
     mix-blend-mode: multiply; 
   }
 
@@ -138,6 +116,12 @@
     align-items: center;
     justify-content: center;
     text-align: center;
+    
+    /* إصلاح المسافات بين الكلمات والحروف */
+    word-spacing: 2px;
+    letter-spacing: 0.5px;
+    /* التأكد من أن النص لا يتقطع */
+    white-space: pre-wrap; 
   }
 
   .cursor {
@@ -190,7 +174,8 @@
     
     <div class="divider"></div>
 
-    <div class="quote" id="quote"></div>
+    <!-- حاوية النص -->
+    <div class="quote"><span id="quote-text"></span><span class="cursor" id="cursor"></span></div>
     <div class="number" id="number"></div>
 
     <div class="signature">
@@ -234,36 +219,31 @@
     if (id > quotes.length) id = quotes.length;
 
     var quoteText = quotes[id - 1];
-    var quoteEl = document.getElementById("quote");
+    var textEl = document.getElementById("quote-text");
+    var cursorEl = document.getElementById("cursor");
     var numberEl = document.getElementById("number");
 
     window.onload = function() {
-      // الانتظار لمدة 3.5 ثانية لمشاهدة نبض المصباح
       setTimeout(function() {
-        // إخفاء المصباح وإظهار البطاقة
         document.getElementById("intro-screen").classList.add("hidden");
         document.getElementById("main-card").classList.add("show");
-        
-        // بدء الكتابة بعد ثانية
         setTimeout(typeWriter, 1000);
-      }, 3500); // <-- يمكنك تقليل هذا الرقم إذا أردت تسريع الدخول
+      }, 3500); 
     };
 
     function typeWriter() {
       let i = 0;
-      quoteEl.innerHTML = "";
+      textEl.textContent = ""; 
       
-      let cursor = document.createElement("span");
-      cursor.className = "cursor";
-      quoteEl.appendChild(cursor);
-
       function type() {
         if (i < quoteText.length) {
-          cursor.insertAdjacentText("beforebegin", quoteText.charAt(i));
+          // إضافة الحرف تدريجياً
+          textEl.textContent += quoteText.charAt(i);
           i++;
-          setTimeout(type, 45); // سرعة كتابة الحروف
+          setTimeout(type, 50); 
         } else {
-          cursor.remove();
+          // إخفاء المؤشر عند الانتهاء وإظهار الرقم
+          cursorEl.style.display = "none";
           numberEl.textContent = "مقولة " + id + " من " + quotes.length;
         }
       }
