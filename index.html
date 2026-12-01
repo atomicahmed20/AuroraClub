@@ -14,84 +14,124 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(160deg, #0f5132 0%, #146c43 50%, #198754 100%);
+    /* استخدام الخلفية التي أرسلتها */
+    background: url('bg.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
     padding: 20px;
+    overflow: hidden;
+    position: relative;
   }
 
+  /* طبقة تعتيم فوق الخلفية لبروز المحتوى */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 81, 50, 0.4); /* أخضر داكن شفاف */
+    z-index: 0;
+  }
+
+  /* ===== شاشة البداية (المصباح) ===== */
+  #intro-screen {
+    position: fixed;
+    inset: 0;
+    background: #0a1c14; /* خلفية داكنة جداً */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+  }
+
+  #intro-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .bulb-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* حركة الزوم للدخول */
+    animation: zoomIn 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  .bulb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* توهج ذهبي */
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+    animation: glow 1.5s infinite alternate;
+  }
+
+  /* شعاع الضوء */
+  .light-ray {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 50px 100px rgba(255, 215, 0, 0.4);
+    animation: pulseLight 1s infinite alternate;
+    z-index: -1;
+  }
+
+  @keyframes zoomIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; } /* يكبر ويختفي لدخول الشعار */
+  }
+
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); }
+    to { filter: drop-shadow(0 0 50px rgba(255, 215, 0, 1)); }
+  }
+
+  @keyframes pulseLight {
+    from { transform: scale(0.8); opacity: 0.5; }
+    to { transform: scale(1.5); opacity: 0.8; }
+  }
+
+  /* ===== الواجهة الرئيسية ===== */
   .card {
-    background: #ffffff;
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #ffd700; /* إطار ذهبي */
     border-radius: 24px;
-    padding: 50px 35px 40px;
+    padding: 40px 35px;
     max-width: 480px;
     width: 100%;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-    animation: cardIn 0.7s ease;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 215, 0, 0.3);
+    opacity: 0; /* مخفي في البداية */
+    transform: translateY(30px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
   }
 
-  @keyframes cardIn {
-    from { opacity: 0; transform: translateY(25px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .card.show {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* الشعار */
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 6px;
-  }
-  .logo-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: #ffc107;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    color: #0f5132;
-    font-size: 1.4rem;
-    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
-  }
-  .logo-text {
-    font-weight: 800;
-    font-size: 1.6rem;
-    color: #0f5132;
-    letter-spacing: 2px;
-  }
-  .club-sub {
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin-bottom: 30px;
+  .logo-img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
   }
 
-  /* دوامة الحروف */
-  .spiral-container {
-    height: 32px;
-    margin: 10px auto 25px;
-    position: relative;
-    overflow: hidden;
-  }
-  .spiral-word {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #198754;
-    letter-spacing: 2px;
-    white-space: nowrap;
-    opacity: 0;
-  }
-
-  /* خط فاصل */
+  /* خط فاصل ذهبي */
   .divider {
-    width: 70px;
+    width: 80px;
     height: 3px;
-    background: #ffc107;
+    background: #ffd700;
     margin: 20px auto;
     border-radius: 3px;
   }
@@ -99,59 +139,69 @@
   /* المقولة */
   .quote {
     font-size: 1.4rem;
-    color: #212529;
+    color: #0f5132;
     line-height: 1.9;
-    font-weight: 600;
+    font-weight: 800;
     margin: 20px 0;
-    min-height: 120px;
+    min-height: 130px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: center;
   }
-  .quote.fade-out {
-    opacity: 0;
-    transform: translateY(-12px);
+
+  /* المؤشر الوامض */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    background-color: #0f5132;
+    animation: blink 0.8s infinite;
+    vertical-align: bottom;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
   }
 
   .number {
-    color: #adb5bd;
+    color: #999;
     font-size: 0.85rem;
+    margin-top: 10px;
   }
 
-  /* التوقيع */
   .signature {
-    margin-top: 28px;
-    padding-top: 22px;
+    margin-top: 25px;
+    padding-top: 20px;
     border-top: 1px solid #e9ecef;
     font-size: 0.85rem;
-    color: #198754;
+    color: #0f5132;
     font-weight: 600;
-    letter-spacing: 1px;
   }
   .values {
     margin-top: 8px;
     font-size: 0.75rem;
     color: #adb5bd;
-    letter-spacing: 1.5px;
-    font-weight: 400;
   }
 </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="logo">
-      <div class="logo-mark">A</div>
-      <div class="logo-text">AURORA</div>
+  <!-- شاشة البداية: المصباح -->
+  <div id="intro-screen">
+    <div class="bulb-container">
+      <div class="light-ray"></div>
+      <img src="bulb.jpg" alt="Idea Bulb" class="bulb-img">
     </div>
-    <div class="club-sub">نادي علمي ثقافي — جامعة زيان عاشور بالجلفة</div>
+  </div>
 
-    <div class="spiral-container" id="spiral"></div>
-
+  <!-- الواجهة الرئيسية -->
+  <div class="card" id="main-card">
+    <img src="logo.jpg" alt="Aurora Club Logo" class="logo-img">
+    
     <div class="divider"></div>
 
-    <div class="quote" id="quote">جارٍ التحميل...</div>
+    <div class="quote" id="quote"></div>
     <div class="number" id="number"></div>
 
     <div class="signature">
@@ -189,52 +239,58 @@
       "ثقتك بنفسك تنمو كلما أوفيت بوعدك لنفسك."
     ];
 
-    // دوامة الحروف
-    var spiralWords = ["للفضول", "للإبداع", "للانتماء", "تعلّم", "اكتشف", "ابتكر"];
-    var spiralEl = document.getElementById("spiral");
-    var wordIndex = 0;
-
-    function showSpiralWord() {
-      var span = document.createElement("span");
-      span.className = "spiral-word";
-      span.textContent = spiralWords[wordIndex];
-      spiralEl.appendChild(span);
-
-      span.style.transition = "none";
-      span.style.opacity = "0";
-      span.style.transform = "translate(-50%, -50%) scale(0.6)";
-      void span.offsetWidth;
-
-      span.style.transition = "all 0.5s ease";
-      span.style.opacity = "1";
-      span.style.transform = "translate(-50%, -50%) scale(1)";
-
-      setTimeout(function () {
-        span.style.transition = "all 0.5s ease";
-        span.style.opacity = "0";
-        span.style.transform = "translate(-50%, -50%) scale(1.2)";
-        setTimeout(function () { span.remove(); }, 500);
-      }, 1600);
-
-      wordIndex = (wordIndex + 1) % spiralWords.length;
-    }
-
-    showSpiralWord();
-    setInterval(showSpiralWord, 2200);
-
-    // المقولة
+    // قراءة رقم المقولة
     var params = new URLSearchParams(window.location.search);
     var id = parseInt(params.get("id"));
     if (!id || id < 1) id = 1;
     if (id > quotes.length) id = quotes.length;
 
+    var quoteText = quotes[id - 1];
     var quoteEl = document.getElementById("quote");
     var numberEl = document.getElementById("number");
 
-    setTimeout(function () {
-      quoteEl.textContent = quotes[id - 1];
-      numberEl.textContent = "مقولة " + id + " من " + quotes.length;
-    }, 200);
+    // إعدادات التوقيت
+    var INTRO_DURATION = 2500; // مدة شاشة المصباح (2.5 ثانية)
+
+    // 1. تشغيل السيناريو بعد تحميل الصفحة
+    window.onload = function() {
+      
+      // بعد انتهاء شاشة المصباح، نخفيها ونظهر البطاقة
+      setTimeout(function() {
+        document.getElementById("intro-screen").classList.add("hidden");
+        document.getElementById("main-card").classList.add("show");
+        
+        // نبدأ كتابة المقولة بعد ظهور البطاقة بقليل
+        setTimeout(typeWriter, 1000);
+
+      }, INTRO_DURATION);
+    };
+
+    // 2. دالة كتابة المقولة حرفاً حرفاً
+    function typeWriter() {
+      let i = 0;
+      quoteEl.innerHTML = ""; // تفريغ المكان
+      
+      // إنشاء مؤشر وامض
+      let cursor = document.createElement("span");
+      cursor.className = "cursor";
+      quoteEl.appendChild(cursor);
+
+      function type() {
+        if (i < quoteText.length) {
+          // إضافة الحرف قبل المؤشر
+          cursor.insertAdjacentText("beforebegin", quoteText.charAt(i));
+          i++;
+          setTimeout(type, 50); // سرعة الكتابة (50 ملي ثانية للحرف)
+        } else {
+          // عند الانتهاء، نمسح المؤشر ونظهر الرقم
+          cursor.remove();
+          numberEl.textContent = "مقولة " + id + " من " + quotes.length;
+        }
+      }
+      
+      type();
+    }
   </script>
 
 </body>
