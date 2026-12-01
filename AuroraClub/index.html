@@ -88,13 +88,17 @@
       "ثقتك بنفسك تنمو كلما أوفيت بوعدك لنفسك."
     ];
 
+    // قراءة رقم المقولة من الرابط (?id=5)
     const params = new URLSearchParams(window.location.search);
-    let id = parseInt(params.get("id")) || 1;
-    if (id < 1) id = 1;
+    let id = parseInt(params.get("id"));
+
+    // إذا لم يكن هناك id أو كان غير صالح، نستخدم 1
+    if (isNaN(id) || id < 1) id = 1;
     if (id > quotes.length) id = quotes.length;
 
+    // عرض المقولة
     document.getElementById("quote").textContent = quotes[id - 1];
-    document.getElementById("number").textContent = `مقولة ${id} من ${quotes.length}`;
+    document.getElementById("number").textContent = "مقولة " + id + " من " + quotes.length;
   </script>
 </body>
 </html>
