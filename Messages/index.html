@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>رسالة إلى لينا 💌</title>
+  <title>مقولة من نادي أورورا</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -13,73 +13,88 @@
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       text-align: center;
       padding: 20px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 40px 30px;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 50px 35px;
       border-radius: 24px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-      max-width: 450px;
-      position: relative;
-      animation: fadeIn 1.2s ease;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      max-width: 480px;
+      animation: fadeIn 1s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .heart {
-      font-size: 3rem;
-      animation: beat 1.2s infinite;
-    }
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-    h1 {
-      color: #d6336c;
-      margin: 10px 0 20px;
-      font-size: 1.8rem;
-    }
-    p {
-      font-size: 1.15rem;
+    .spark { font-size: 2.5rem; margin-bottom: 10px; }
+    .quote {
+      font-size: 1.4rem;
       color: #333;
-      line-height: 1.9;
-      margin: 15px 0;
+      line-height: 2;
+      font-weight: 600;
+      margin: 20px 0;
     }
-    .signature {
-      margin-top: 25px;
-      font-style: italic;
-      color: #888;
-      font-size: 1rem;
+    .footer {
+      margin-top: 30px;
+      font-size: 0.95rem;
+      color: #764ba2;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .number {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #999;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="heart">💖</div>
-    <h1>إلى لينا</h1>
-
-    <p>
-      أردت أن تعرفي أنكِ أغلى ما في حياتي،<br>
-      وأن كل يوم يمرّ بدون ابتسامتكِ يكون ناقصاً.
-    </p>
-
-    <p>
-      وأريد أن أعتذر لكِ من كل قلبي،<br>
-      عن كل لحظة جرحتكِ فيها،<br>
-      عن كل كلمة لم تكن في مكانها،<br>
-      وعن كل تقصير مني تجاهكِ.
-    </p>
-
-    <p>
-      أنتِ تستحقين الأفضل دائماً،<br>
-      وأنا أعدكِ أن أكون أفضل من أجلكِ. 🌹
-    </p>
-
-    <div class="signature">— من كل قلبي</div>
+    <div class="spark">✨</div>
+    <div class="quote" id="quote">جارٍ التحميل...</div>
+    <div class="footer">نادي أورورا</div>
+    <div class="number" id="number"></div>
   </div>
+
+  <script>
+    const quotes = [
+      "كل ساعة تذاكرها اليوم تختصر عليك أسبوعاً من القلق غداً.",
+      "النجاح لا يأتي دفعة واحدة، بل يُبنى صفحةً صفحة وخطوةً خطوة.",
+      "لا تقارن بدايتك بنهاية غيرك؛ فلكل طريق وقته وإيقاعه.",
+      "الفشل ليس عكس النجاح، بل هو إحدى مراحله.",
+      "اسأل ولا تخجل؛ فسؤال واحد قد يوفّر عليك فصلاً كاملاً من الحيرة.",
+      "ما تتقنه بالصبر يبقى معك أطول مما تحفظه بالعجلة.",
+      "نظّم وقتك قبل أن يُنظّمك الضغط.",
+      "الفضول هو المحرّك الأول لكل اكتشاف، فلا تُطفئه.",
+      "ابدأ بما تستطيع، وسيُريك الطريق ما بعده.",
+      "العمل الجماعي يحوّل أفكار الأفراد إلى مشاريع تُلمَس.",
+      "راحتك جزء من دراستك؛ فالعقل المتعب لا يتعلّم جيداً.",
+      "لا يوجد يوم ضائع ما دمتَ قد تعلّمتَ فيه شيئاً جديداً.",
+      "الانضباط أن تفعل ما يجب حتى حين لا ترغب.",
+      "كل خبير كان يوماً مبتدئاً قرّر ألّا يتوقف.",
+      "اجعل هدفك أكبر من خوفك، وستجد الشجاعة في الطريق.",
+      "التقدّم الصغير كل يوم يتراكم ليصنع فرقاً كبيراً في النهاية.",
+      "لا تنتظر الشعور بالحماس، ابدأ وسيأتي الحماس مع العمل.",
+      "المراجعة المنتظمة أفضل من المذاكرة الطويلة المتقطعة.",
+      "من يزرع اليوم صبراً يحصد غداً ثقة.",
+      "خطأ واحد تفهمه خير من عشرة تحفظها دون فهم.",
+      "اجعل من تعبك اليوم قصة فخر تحكيها غداً.",
+      "الطريق إلى التفوق يبدأ بقرار صادق، ويستمر بعادة يومية.",
+      "لا تستعجل النتائج، فقط لا تتوقف عن المحاولة.",
+      "العلم يُبنى بالتراكم، والجهل يُهدم بالتكاسل.",
+      "ثقتك بنفسك تنمو كلما أوفيت بوعدك لنفسك."
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let id = parseInt(params.get("id")) || 1;
+    if (id < 1) id = 1;
+    if (id > quotes.length) id = quotes.length;
+
+    document.getElementById("quote").textContent = quotes[id - 1];
+    document.getElementById("number").textContent = `مقولة ${id} من ${quotes.length}`;
+  </script>
 </body>
 </html>
