@@ -14,7 +14,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    /* استخدام الخلفية التي أرسلتها */
+    /* الخلفية */
     background: url('bg.jpg') no-repeat center center/cover;
     background-attachment: fixed;
     padding: 20px;
@@ -22,25 +22,24 @@
     position: relative;
   }
 
-  /* طبقة تعتيم فوق الخلفية لبروز المحتوى */
   body::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(15, 81, 50, 0.4); /* أخضر داكن شفاف */
+    background: rgba(15, 81, 50, 0.5); /* تعتيم أخضر */
     z-index: 0;
   }
 
-  /* ===== شاشة البداية (المصباح) ===== */
+  /* ===== شاشة البداية ===== */
   #intro-screen {
     position: fixed;
     inset: 0;
-    background: #0a1c14; /* خلفية داكنة جداً */
+    background: #0a1c14;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 999;
-    transition: opacity 1.5s ease, visibility 1.5s ease;
+    transition: opacity 1s ease, visibility 1s ease;
   }
 
   #intro-screen.hidden {
@@ -48,69 +47,36 @@
     visibility: hidden;
   }
 
-  .bulb-container {
-    position: relative;
-    width: 200px;
-    height: 200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    /* حركة الزوم للدخول */
-    animation: zoomIn 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  }
-
   .bulb-img {
-    width: 100%;
-    height: 100%;
+    width: 150px;
+    height: 150px;
     object-fit: contain;
-    /* توهج ذهبي */
-    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
-    animation: glow 1.5s infinite alternate;
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8));
+    animation: zoomAndGlow 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
   }
 
-  /* شعاع الضوء */
-  .light-ray {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    background: #ffd700;
-    border-radius: 50%;
-    box-shadow: 0 0 50px 100px rgba(255, 215, 0, 0.4);
-    animation: pulseLight 1s infinite alternate;
-    z-index: -1;
+  @keyframes zoomAndGlow {
+    0% { transform: scale(0.5); opacity: 0; filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3)); }
+    30% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 50px rgba(255, 215, 0, 1)); }
+    100% { transform: scale(3); opacity: 0; }
   }
 
-  @keyframes zoomIn {
-    0% { transform: scale(0.5); opacity: 0; }
-    50% { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(3); opacity: 0; } /* يكبر ويختفي لدخول الشعار */
-  }
-
-  @keyframes glow {
-    from { filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5)); }
-    to { filter: drop-shadow(0 0 50px rgba(255, 215, 0, 1)); }
-  }
-
-  @keyframes pulseLight {
-    from { transform: scale(0.8); opacity: 0.5; }
-    to { transform: scale(1.5); opacity: 0.8; }
-  }
-
-  /* ===== الواجهة الرئيسية ===== */
+  /* ===== البطاقة الرئيسية ===== */
   .card {
     position: relative;
     z-index: 1;
-    background: rgba(255, 255, 255, 0.95);
-    border: 3px solid #ffd700; /* إطار ذهبي */
+    background: rgba(255, 255, 255, 0.98);
+    border: 3px solid #ffd700; /* ذهبي */
     border-radius: 24px;
     padding: 40px 35px;
     max-width: 480px;
     width: 100%;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 215, 0, 0.3);
-    opacity: 0; /* مخفي في البداية */
+    opacity: 0;
     transform: translateY(30px);
-    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    transition: opacity 1s ease, transform 1s ease;
   }
 
   .card.show {
@@ -118,25 +84,21 @@
     transform: translateY(0);
   }
 
-  /* الشعار */
   .logo-img {
-    width: 140px;
-    height: 140px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
-    margin-bottom: 15px;
-    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+    margin-bottom: 10px;
   }
 
-  /* خط فاصل ذهبي */
   .divider {
     width: 80px;
     height: 3px;
     background: #ffd700;
-    margin: 20px auto;
+    margin: 15px auto 25px;
     border-radius: 3px;
   }
 
-  /* المقولة */
   .quote {
     font-size: 1.4rem;
     color: #0f5132;
@@ -150,13 +112,14 @@
     text-align: center;
   }
 
-  /* المؤشر الوامض */
   .cursor {
     display: inline-block;
     width: 2px;
+    height: 1.2rem;
     background-color: #0f5132;
     animation: blink 0.8s infinite;
-    vertical-align: bottom;
+    vertical-align: text-bottom;
+    margin-right: 2px;
   }
 
   @keyframes blink {
@@ -187,12 +150,9 @@
 </head>
 <body>
 
-  <!-- شاشة البداية: المصباح -->
+  <!-- شاشة البداية -->
   <div id="intro-screen">
-    <div class="bulb-container">
-      <div class="light-ray"></div>
-      <img src="bulb.jpg" alt="Idea Bulb" class="bulb-img">
-    </div>
+    <img src="bulb.jpg" alt="Idea Bulb" class="bulb-img">
   </div>
 
   <!-- الواجهة الرئيسية -->
@@ -239,7 +199,7 @@
       "ثقتك بنفسك تنمو كلما أوفيت بوعدك لنفسك."
     ];
 
-    // قراءة رقم المقولة
+    // قراءة معرف المقولة من الرابط
     var params = new URLSearchParams(window.location.search);
     var id = parseInt(params.get("id"));
     if (!id || id < 1) id = 1;
@@ -249,46 +209,40 @@
     var quoteEl = document.getElementById("quote");
     var numberEl = document.getElementById("number");
 
-    // إعدادات التوقيت
-    var INTRO_DURATION = 2500; // مدة شاشة المصباح (2.5 ثانية)
-
-    // 1. تشغيل السيناريو بعد تحميل الصفحة
-    window.onload = function() {
-      
-      // بعد انتهاء شاشة المصباح، نخفيها ونظهر البطاقة
+    // دالة تشغيل السيناريو
+    function startSequence() {
+      // 1. إخفاء شاشة المصباح وإظهار البطاقة بعد 2.5 ثانية
       setTimeout(function() {
         document.getElementById("intro-screen").classList.add("hidden");
         document.getElementById("main-card").classList.add("show");
         
-        // نبدأ كتابة المقولة بعد ظهور البطاقة بقليل
+        // 2. بدء الكتابة بعد ثانية من ظهور البطاقة
         setTimeout(typeWriter, 1000);
+      }, 2500);
+    }
 
-      }, INTRO_DURATION);
-    };
+    // تشغيل السيناريو عند تحميل الصفحة
+    window.onload = startSequence;
 
-    // 2. دالة كتابة المقولة حرفاً حرفاً
+    // دالة الكتابة حرفاً حرفاً
     function typeWriter() {
       let i = 0;
-      quoteEl.innerHTML = ""; // تفريغ المكان
+      quoteEl.innerHTML = "";
       
-      // إنشاء مؤشر وامض
       let cursor = document.createElement("span");
       cursor.className = "cursor";
       quoteEl.appendChild(cursor);
 
       function type() {
         if (i < quoteText.length) {
-          // إضافة الحرف قبل المؤشر
           cursor.insertAdjacentText("beforebegin", quoteText.charAt(i));
           i++;
-          setTimeout(type, 50); // سرعة الكتابة (50 ملي ثانية للحرف)
+          setTimeout(type, 50); // سرعة الكتابة
         } else {
-          // عند الانتهاء، نمسح المؤشر ونظهر الرقم
           cursor.remove();
           numberEl.textContent = "مقولة " + id + " من " + quotes.length;
         }
       }
-      
       type();
     }
   </script>
